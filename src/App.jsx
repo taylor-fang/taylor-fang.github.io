@@ -8,9 +8,9 @@ import logo from './logo-strokes.json'
 const COORDS = { lat: 37.7686, lng: -122.4754 }
 
 const LINKS = [
-  { label: 'Twitter', href: 'https://x.com/teafang', v: 'flick' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tfang15/', v: 'double' },
-  { label: 'GitHub', href: 'https://github.com/taylor-fang', v: 'curl' },
+  { label: 'Twitter', href: 'https://x.com/teafang' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tfang15/' },
+  { label: 'GitHub', href: 'https://github.com/taylor-fang' },
 ]
 
 function toDMS(value, pos, neg) {
@@ -71,10 +71,11 @@ function Header() {
   )
 }
 
-// External link with a hand-drawn hover mark; v picks the mark (src/flourishes.css).
-function Ink({ href, v = 'flick', children }) {
+// External link with a hand-drawn hover mark. The mark is chosen at random
+// in the browser (src/marks.js); flick is the no-JS fallback.
+function Ink({ href, children }) {
   return (
-    <a className={`flourish f-${v}`} href={href} target="_blank" rel="noopener noreferrer">
+    <a className="flourish f-flick" href={href} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
   )
@@ -87,33 +88,26 @@ export default function App() {
       <main className="intro">
         <p>
           I’m Taylor, a writer based in San Francisco. I work at General Translation on our{' '}
-          <Ink href="https://generaltranslation.com/en-US/blog" v="flick">
+          <Ink href="https://generaltranslation.com/en-US/blog">
             blog
           </Ink>{' '}
           and{' '}
-          <Ink href="https://generaltranslation.com/atlas" v="double">
+          <Ink href="https://generaltranslation.com/atlas">
             magazine
           </Ink>
           .
         </p>
         <p>
-          I’m originally from a{' '}
-          <Ink href="https://www.google.com/search?q=logan+canyon&udm=2" v="loop">
-            small mountain-town
-          </Ink>{' '}
-          in Utah. I{' '}
-          <Ink href="https://ofa.fas.harvard.edu/sites/g/files/omnuum13031/files/makeart/files/adf24_pressrelease_final_4-5-24_da.pdf" v="curl">
-            studied
-          </Ink>{' '}
-          English &amp; CS at Harvard.
+          I’m originally from a <span className="nowrap">mountain-town</span> in Utah. I studied English &amp; CS at Harvard, where I graduated{' '}
+          <em>summa cum laude</em>.
         </p>
         <p>
           I made a writing surface called{' '}
-          <Ink href="https://paperwrite.space" v="wave">
+          <Ink href="https://paperwrite.space">
             Paper
           </Ink>
           . I also make{' '}
-          <Ink href="https://poets.org/2023-lieu-watching-news" v="loopend">
+          <Ink href="https://poets.org/2023-lieu-watching-news">
             poems
           </Ink>
           .
@@ -121,8 +115,8 @@ export default function App() {
       </main>
       <footer className="contact" aria-label="Contact">
         <span data-no-ink>taylor.fang15[at]gmail.com</span>
-        {LINKS.map(({ label, href, v }) => (
-          <Ink key={label} href={href} v={v}>
+        {LINKS.map(({ label, href }) => (
+          <Ink key={label} href={href}>
             {label}
           </Ink>
         ))}

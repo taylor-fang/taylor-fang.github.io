@@ -26,9 +26,14 @@ for (const f of fs.readdirSync(path.join(dist, 'assets'))) {
   if (f.endsWith('.js')) fs.rmSync(path.join(dist, 'assets', f))
 }
 
-// Inline the small, dependency-free ink script (module scripts run after parse).
-const ink = await transform(fs.readFileSync('src/ink.js', 'utf8'), { minify: true, format: 'esm' })
-html = html.replace('</body>', `<script type="module">${ink.code.trim()}</script>\n  </body>`)
+// Inline the small, dependency-free ink and link-mark scripts (module scripts
+// run after parse, so the links exist).
+let scripts = ''
+for (const f of ['src/ink.js', 'src/marks.js']) {
+  const { code } = await transform(fs.readFileSync(f, 'utf8'), { minify: true, format: 'esm' })
+  scripts += code.trim()
+}
+html = html.replace('</body>', `<script type="module">${scripts}</script>\n  </body>`)
 
 // Preload the latin font files so text paints without waiting on CSS parse.
 const fonts = fs
