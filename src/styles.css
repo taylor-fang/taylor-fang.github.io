@@ -144,19 +144,14 @@ img { display: block; max-width: 100%; height: auto; }
 .contact [data-no-ink] { user-select: all; }
 
 /* Ink layer drawn by src/ink.js */
-/* Phones: self-drawing scribbles (src/scribbles.js) on a screen-sized layer. */
-.scribble {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  opacity: 0.88;
-  z-index: 3;
-  transition: opacity 1s ease;
+/* Touch: only vertical panning (and pinch zoom) belongs to the browser, so
+   sideways strokes reach src/ink.js and draw. No text selection or callout
+   while drawing, except on the email. */
+body { touch-action: pan-y pinch-zoom; }
+@media (hover: none) {
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .contact [data-no-ink] { -webkit-user-select: all; user-select: all; }
 }
-.scribble.fade { opacity: 0; }
 
 .ink {
   position: absolute;

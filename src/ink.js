@@ -1,5 +1,5 @@
-// Click and drag anywhere on the page to leave an ink mark. Mouse and stylus
-// only: touch keeps scrolling. Plain JS (no React) so it can ship on its own;
+// Click and drag anywhere on the page to leave an ink mark. On touch screens a
+// sideways or diagonal stroke draws and an up-down swipe scrolls. Plain JS (no React) so it can ship on its own;
 // scripts/prerender.js inlines a minified copy into the built page.
 //
 // The style comes from <html data-ink="...">; the default is "nib".
@@ -114,11 +114,8 @@ if (typeof window !== 'undefined' && !window.__ink) {
     last = p
   }
 
-  document.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || e.pointerType === 'touch') return
-    if (e.target.closest('a, button, input, select, textarea, [data-no-ink]')) return
+  function start(e) {
     if (!canvas) setup()
-    e.preventDefault() // no text selection while drawing
     const st = styleFor()
     last = null
     const p = point(e, st)
@@ -127,18 +124,62 @@ if (typeof window !== 'undefined' && !window.__ink) {
     strokes.push(current)
     last = p
     segment(st, p, { ...p, x: p.x + 0.01 })
+  }
+
+  function redraw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    for (const s of strokes) for (let i = 1; i < s.pts.length; i++) segment(s.style, s.pts[i - 1], s.pts[i])
+  }
+
+  // Touch: the page only pans vertically (touch-action: pan-y in styles.css),
+  // so a sideways or diagonal stroke reaches us and draws, while an up-down
+  // swipe scrolls and the browser cancels the pointer. Nothing is drawn until
+  // the finger has moved a little, so taps and scrolls leave no dots.
+  let pending = null
+  const copy = (e) => ({ pageX: e.pageX, pageY: e.pageY, timeStamp: e.timeStamp })
+
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return
+    if (e.target.closest('a, button, input, select, textarea, [data-no-ink]')) return
+    if (e.pointerType === 'touch') {
+      pending = { id: e.pointerId, evs: [copy(e)] }
+      return
+    }
+    e.preventDefault() // no text selection while drawing
+    start(e)
   })
 
   window.addEventListener('pointermove', (e) => {
-    if (!current) return
     const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]
-    for (const ce of events.length ? events : [e]) add(ce)
+    const list = events.length ? events : [e]
+    if (pending && e.pointerId === pending.id) {
+      pending.evs.push(...list.map(copy))
+      const [a] = pending.evs
+      if (Math.hypot(e.pageX - a.pageX, e.pageY - a.pageY) < 10) return
+      const evs = pending.evs
+      pending = null
+      start(evs[0])
+      current.touch = true
+      for (const ce of evs.slice(1)) add(ce)
+      return
+    }
+    if (!current) return
+    for (const ce of list) add(ce)
   })
 
   const end = () => {
+    pending = null
     current = null
     last = null
   }
   window.addEventListener('pointerup', end)
-  window.addEventListener('pointercancel', end)
+  window.addEventListener('pointercancel', () => {
+    // The browser took the gesture for scrolling after all: drop that stroke.
+    if (current && current.touch) {
+      strokes.splice(strokes.indexOf(current), 1)
+      redraw()
+    }
+    end()
+  })
 }
