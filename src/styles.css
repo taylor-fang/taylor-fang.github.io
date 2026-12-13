@@ -1,6 +1,6 @@
 :root {
   --font-display: 'Manrope Variable', system-ui, sans-serif;
-  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
   --text: #0f0f10;
   --text-muted: #8f7254;
   --line: rgba(15, 15, 16, 0.12);
@@ -163,12 +163,42 @@ body { touch-action: pan-y pinch-zoom; }
   z-index: 3;
 }
 
+/* Inter for the small header and footer text on desktop: one weight (400),
+   basic Latin plus the quote and coordinate marks, 11 KB instead of 47 KB.
+   Cut from Inter's variable font with fontTools (instancer at wght 400, then
+   subset); the source font is not a dependency. */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-400.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* Phones: everything in Paper Hand, Taylor's handwriting (from the Paper app).
+   It has letters and numbers only, so punctuation falls back to Manrope.
+   Desktop never downloads it: fonts load only when a rule uses them. */
+@font-face {
+  font-family: 'Paper Hand';
+  src: url('/fonts/paper-hand.woff2') format('woff2');
+  font-display: block; /* preloaded and 9 KB: better a beat of blank than a font swap */
+}
+
 @media (max-width: 800px) {
+  :root {
+    --font-display: 'Paper Hand', 'Manrope Variable', system-ui, sans-serif;
+    --font-body: 'Paper Hand', 'Manrope Variable', system-ui, sans-serif;
+  }
   .site-header { flex-wrap: wrap; }
   .logo { width: 100%; }
   .nav-group { padding-top: 0; }
   .nav-col-right { text-align: left; align-items: flex-start; }
-  .intro { padding-block: 48px; }
+  .nav-col a, .nav-col span, .contact { font-size: 18px; }
+  .intro {
+    padding-block: 48px;
+    font-size: 25px; /* the hand runs small for its size */
+    font-weight: 400; /* only one weight; 500 would be faked bold */
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
 }
 
 .nowrap { white-space: nowrap; }
