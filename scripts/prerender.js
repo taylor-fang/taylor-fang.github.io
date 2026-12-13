@@ -35,14 +35,12 @@ for (const f of ['src/ink.js', 'src/marks.js']) {
 }
 html = html.replace('</body>', `<script type="module">${scripts}</script>\n  </body>`)
 
-// Preload the font files each layout uses, so text paints without waiting on CSS parse.
+// Preload the font files so text paints without waiting on CSS parse.
 const fonts = fs
   .readdirSync(path.join(dist, 'assets'))
   .filter((f) => /^manrope-latin-wght-normal-.*\.woff2$/.test(f))
   .map((f) => `<link rel="preload" as="font" type="font/woff2" href="/assets/${f}" crossorigin>`)
-// Inter is only used on desktop; phones use Paper Hand (plus Manrope for punctuation).
-fonts.push('<link rel="preload" as="font" type="font/woff2" href="/fonts/inter-400.woff2" crossorigin media="(min-width: 801px)">')
-fonts.push('<link rel="preload" as="font" type="font/woff2" href="/fonts/paper-hand.woff2" crossorigin media="(max-width: 800px)">')
+fonts.push('<link rel="preload" as="font" type="font/woff2" href="/fonts/inter-400.woff2" crossorigin>')
 html = html.replace('<!--preload-fonts-->', fonts.join('\n    '))
 
 fs.writeFileSync(path.join(dist, 'index.html'), html)

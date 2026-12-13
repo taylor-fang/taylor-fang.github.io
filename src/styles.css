@@ -173,32 +173,12 @@ body { touch-action: pan-y pinch-zoom; }
   font-display: swap;
 }
 
-/* Phones: everything in Paper Hand, Taylor's handwriting (from the Paper app).
-   It has letters and numbers only, so punctuation falls back to Manrope.
-   Desktop never downloads it: fonts load only when a rule uses them. */
-@font-face {
-  font-family: 'Paper Hand';
-  src: url('/fonts/paper-hand.woff2') format('woff2');
-  font-display: block; /* preloaded and 9 KB: better a beat of blank than a font swap */
-}
-
 @media (max-width: 800px) {
-  :root {
-    --font-display: 'Paper Hand', 'Manrope Variable', system-ui, sans-serif;
-    --font-body: 'Paper Hand', 'Manrope Variable', system-ui, sans-serif;
-  }
   .site-header { flex-wrap: wrap; }
   .logo { width: 100%; }
   .nav-group { padding-top: 0; }
   .nav-col-right { text-align: left; align-items: flex-start; }
-  .nav-col a, .nav-col span, .contact { font-size: 18px; }
-  .intro {
-    padding-block: 48px;
-    font-size: 25px; /* the hand runs small for its size */
-    font-weight: 400; /* only one weight; 500 would be faked bold */
-    letter-spacing: 0;
-    line-height: 1.25;
-  }
+  .intro { padding-block: 48px; }
 }
 
 .nowrap { white-space: nowrap; }
