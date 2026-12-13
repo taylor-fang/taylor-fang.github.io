@@ -98,8 +98,7 @@ export default function App() {
           .
         </p>
         <p>
-          I’m originally from a <span className="nowrap">mountain-town</span> in Utah. I studied English &amp; CS at Harvard, where I graduated{' '}
-          <em>summa cum laude</em>.
+          I’m originally from a <span className="nowrap">mountain-town</span> in Utah. I studied English &amp; CS at Harvard.
         </p>
         <p>
           I made a writing surface called{' '}

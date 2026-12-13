@@ -26,10 +26,10 @@ for (const f of fs.readdirSync(path.join(dist, 'assets'))) {
   if (f.endsWith('.js')) fs.rmSync(path.join(dist, 'assets', f))
 }
 
-// Inline the small, dependency-free ink and link-mark scripts (module scripts
+// Inline the small, dependency-free ink, link-mark and scribble scripts (module scripts
 // run after parse, so the links exist).
 let scripts = ''
-for (const f of ['src/ink.js', 'src/marks.js']) {
+for (const f of ['src/ink.js', 'src/marks.js', 'src/scribbles.js']) {
   const { code } = await transform(fs.readFileSync(f, 'utf8'), { minify: true, format: 'esm' })
   scripts += code.trim()
 }

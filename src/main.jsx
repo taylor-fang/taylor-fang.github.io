@@ -4,5 +4,6 @@ import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
 import './ink.js'
 import './marks.js'
+import './scribbles.js'
 
 createRoot(document.getElementById('root')).render(<App />)

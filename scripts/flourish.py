@@ -12,7 +12,9 @@ import math
 import pathlib
 from urllib.parse import quote
 
-EM_PER_UNIT = 0.03  # one viewBox unit; the default box is 20 units (0.6em) tall
+EM_PER_UNIT = 0.055  # one viewBox unit; the default box is 20 units (1.1em) tall
+NIB_SCALE = 1.4  # every nib a bit broader than its nominal width
+LINE_EM = 0.22  # where the resting line sits, in em above the bottom of the link
 LINE = 14.6  # the resting line height in a 20-unit box
 L28 = LINE + 8  # the same line in a 28-unit box (marks with tall loops)
 
@@ -37,6 +39,7 @@ def sweep(polys, nib=5.2, angle=0.35, sx=1.0, taper=None):
     """Flat nib swept along each polyline. sx pre-squashes x so the nib looks
     right after a tail is stretched. Quads share one winding so overlaps never
     cancel out."""
+    nib *= NIB_SCALE
     nx, ny = math.cos(angle) * nib / 2 * sx, math.sin(angle) * nib / 2
     d = []
     for poly in polys:
@@ -132,7 +135,7 @@ V['loopend'] = dict(
 # Loop under: the sweep drops into a loop below the line at the end, then
 # flicks up and out. The box reaches 10 units below the usual bottom.
 V['loopunder'] = dict(
-    h=30, drop=10,
+    h=30, line=LINE,
     head=stub(3.0),
     tail=tail([(0, LINE), (40, 14.4), (80, 14.2), (100, 14.2)], taper=None, nib=3.0),
     end=(40, sweep([catmull([(0, 14.2), (9, 14.6), (16.5, 17), (21.5, 21.6), (21.6, 26.4), (18, 28), (14.6, 25.6),
@@ -155,7 +158,7 @@ def css():
             f'--f-tail: {uri(v["tail"], 100, h, "none")};',
             f'--f-end: {uri(ed, ew, h, "xMaxYMid meet") if ed else "none"};',
             f'--f-h: {h * EM_PER_UNIT:.3f}em;',
-            f'--f-drop: {v.get("drop", 0) * EM_PER_UNIT:.3f}em;',
+            f'--f-bottom: {LINE_EM - (h - v.get("line", LINE if h != 28 else L28)) * EM_PER_UNIT:.3f}em;',
             f'--f-hw: {hw * EM_PER_UNIT:.3f}em;',
             f'--f-ew: {ew * EM_PER_UNIT:.3f}em;',
         ]
