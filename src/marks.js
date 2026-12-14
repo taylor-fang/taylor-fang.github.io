@@ -3,7 +3,7 @@
 // the mark is hidden so the change is never seen.
 // Plain JS (no React); scripts/prerender.js inlines a minified copy.
 
-const MARKS = ['flick', 'loop', 'curl', 'wave', 'double', 'loopend', 'loopunder']
+const MARKS = ['flick', 'loop', 'curl', 'wave', 'double', 'loopunder']
 
 if (typeof window !== 'undefined' && !window.__marks) {
   window.__marks = true

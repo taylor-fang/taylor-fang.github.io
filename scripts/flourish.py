@@ -90,13 +90,23 @@ V['flick'] = dict(
     tail=tail([(0, LINE), (30, LINE), (65, 13.4), (99, 11.6)]),
 )
 
-# Loop: one tall cursive loop at the start, then the sweep.
+# Loop: one cursive loop at the start that drops below the line, then the
+# sweep. The line sits near the top of a 24-unit box so the loop has room
+# underneath; the loop is the old upward one mirrored and squashed to 60%.
+L6 = 6
+
+
+def drop(pts, k=0.6):
+    """Mirror points drawn above line L28 to hang below line L6."""
+    return [(x, L6 + (L28 - y) * k) for x, y in pts]
+
+
 V['loop'] = dict(
-    h=28,
-    head=(44, sweep([catmull([(2, L28 + 0.8), (9, L28 - 0.2), (16, L28 - 3.6), (22, L28 - 9.6), (23.6, L28 - 16.4),
-                              (21, L28 - 20.2), (16, L28 - 19.6), (13.6, L28 - 14.4), (15.6, L28 - 7.6), (21, L28 - 2.8),
-                              (28, L28 - 0.4), (36, L28 + 0.2), (44, L28)], 6)], nib=3.0)),
-    tail=tail([(0, L28), (35, L28 - 0.2), (70, L28 - 1.4), (99, L28 - 2.8)], nib=3.0),
+    h=24, line=L6,
+    head=(44, sweep([catmull(drop([(2, L28 + 0.8), (9, L28 - 0.2), (16, L28 - 3.6), (22, L28 - 9.6), (23.6, L28 - 16.4),
+                                   (21, L28 - 20.2), (16, L28 - 19.6), (13.6, L28 - 14.4), (15.6, L28 - 7.6), (21, L28 - 2.8),
+                                   (28, L28 - 0.4), (36, L28 + 0.2), (44, L28)]), 6)], nib=3.0)),
+    tail=tail([(0, L6), (35, L6 - 0.2), (70, L6 - 1.4), (99, L6 - 2.8)], nib=3.0),
 )
 
 # Curl: a plain sweep that hooks up and back at the end.
@@ -119,18 +129,6 @@ V['double'] = dict(
     tail=sweep([catmull([(0, 13.2), (40, 13.0), (99, 11.4)], 10), catmull([(8, 17.6), (45, 17.1), (82, 16.6)], 10)],
                sx=TAIL_SX, nib=4.2, taper=fade_end),
 )
-
-# Loop end: a sweep that ties off in a tall loop and flicks out.
-V['loopend'] = dict(
-    h=28,
-    head=stub(3.0, L28),
-    tail=tail([(0, L28), (40, L28 - 0.2), (80, L28 - 0.6), (100, L28 - 0.8)], taper=None, nib=3.0),
-    end=(46, sweep([catmull([(0, L28 - 0.8), (9, L28 - 1.2), (17, L28 - 3.2), (23.6, L28 - 8.6), (25.2, L28 - 15.4), (22, L28 - 19.4),
-                             (17, L28 - 18), (16, L28 - 11.6), (21, L28 - 5.2), (27, L28 - 2.2), (34, L28 - 2.6),
-                             (40, L28 - 6), (46, L28 - 10.5)], 6)],
-                   nib=3.0, taper=lambda k, n: fade_end(k, n, over=7, floor=0.3))),
-)
-
 
 # Loop under: the sweep drops into a loop below the line at the end, then
 # flicks up and out. The box reaches 10 units below the usual bottom.
