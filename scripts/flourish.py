@@ -86,8 +86,10 @@ V = {}
 
 # Flick: a quick upward hook, back down into a long sweep that thins out.
 V['flick'] = dict(
-    head=(30, sweep([catmull([(2, 14), (8, 9), (14, 3.5)]), catmull([(14, 3.5), (17, 9), (22, 13.6), (30, LINE)])])),
-    tail=tail([(0, LINE), (30, LINE), (65, 13.4), (99, 11.6)]),
+    line=LINE - 3,  # sits lower than the rest
+    # a shallow, right-leaning hook so it clears the first letter
+    head=(34, sweep([catmull([(2, 16), (11, 13.4), (20, 9.6)]), catmull([(20, 9.6), (23, 12), (28, 14.4), (34, LINE)])], nib=4.4)),
+    tail=tail([(0, LINE), (30, LINE), (65, 14), (99, 13)]),
 )
 
 # Loop: one cursive loop at the start that drops below the line, then the
