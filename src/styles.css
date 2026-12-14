@@ -90,7 +90,7 @@ img { display: block; max-width: 100%; height: auto; }
   line-height: 1.35;
   letter-spacing: -0.015em;
 }
-.intro p { max-width: 31em; }
+.intro p { max-width: 29.5em; }
 .intro p:nth-child(1) { color: var(--text); }
 .intro p:nth-child(2) { color: var(--brown-1); }
 .intro p:nth-child(3) { color: var(--brown-2); }
@@ -145,7 +145,10 @@ img { display: block; max-width: 100%; height: auto; }
   display: flex;
   flex-wrap: wrap;
   gap: 8px 28px;
-  padding: 28px var(--pad-x) 40px var(--text-left);
+  /* Bottom gap matches the top of the page: header padding plus the blank
+     strip above the logo's ink (about 8.5% of its height), less the few px
+     of line box under the footer text. */
+  padding: 28px var(--pad-x) calc(var(--pad-y) + var(--logo-h) * 0.085 - 4px) var(--text-left);
   font-size: 15px;
   color: var(--text-muted);
 }

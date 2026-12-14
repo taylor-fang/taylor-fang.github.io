@@ -97,18 +97,18 @@ export default function App() {
           .
         </p>
         <p>
-          I’m originally from a <span className="nowrap">mountain-town</span> in Utah. I studied English &amp; CS at Harvard.
+          I’m originally from a <span className="nowrap">mountain-town</span> in Utah. I studied <span className="nowrap">English &amp; CS</span> at Harvard.
         </p>
         <p>
           I made a writing surface called{' '}
           <Ink href="https://paperwrite.space">
             Paper
           </Ink>
-          . I like{' '}
-          <Ink href="https://grand-advent-hotel.vercel.app">drawing</Ink> things. I also make{' '}
-          <Ink href="https://poets.org/2023-lieu-watching-news">poems</Ink> (going{' '}
+          . I like drawing and{' '}
+          <Ink href="https://grand-advent-hotel.vercel.app">handmade software</Ink>. I also make{' '}
+          <Ink href="https://poets.org/2023-lieu-watching-news">poems</Ink> (over many{' '}
           <Ink href="https://www.imls.gov/news/five-students-selected-countrys-most-prestigious-youth-poetry-honor">
-            many years
+            years
           </Ink>
           ).
         </p>
