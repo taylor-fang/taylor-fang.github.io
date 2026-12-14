@@ -1,4 +1,4 @@
-// Click and drag anywhere on the page to leave an ink mark. On touch screens a
+// Click and drag anywhere on the page to leave an ink mark; Cmd/Ctrl+Z undoes the last one. On touch screens a
 // sideways or diagonal stroke draws and an up-down swipe scrolls. Plain JS (no React) so it can ship on its own;
 // scripts/prerender.js inlines a minified copy into the built page.
 //
@@ -166,6 +166,17 @@ if (typeof window !== 'undefined' && !window.__ink) {
     }
     if (!current) return
     for (const ce of list) add(ce)
+  })
+
+  // Cmd/Ctrl+Z takes back the last stroke. Nothing is saved, so a reload
+  // still starts from a clean page.
+  window.addEventListener('keydown', (e) => {
+    if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== 'z') return
+    if (!strokes.length || e.target.closest?.('input, textarea, [contenteditable]')) return
+    e.preventDefault()
+    strokes.pop()
+    current = last = null
+    redraw()
   })
 
   const end = () => {
