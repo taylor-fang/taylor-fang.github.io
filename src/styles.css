@@ -81,7 +81,6 @@ img { display: block; max-width: 100%; height: auto; }
 .intro {
   padding: clamp(48px, 10vh, 120px) var(--pad-x) clamp(48px, 9vh, 100px)
     var(--text-left);
-  border-bottom: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   gap: 0.9em;
@@ -131,7 +130,18 @@ img { display: block; max-width: 100%; height: auto; }
 .flourish:hover::after, .flourish:focus-visible::after { clip-path: inset(0 0 0 0); }
 
 /* Contact row, under the bottom rule */
+/* The page fills the screen so the contact row sits at the bottom like a
+   real footer; on a short screen it simply follows the text. */
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
 .contact {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   gap: 8px 28px;

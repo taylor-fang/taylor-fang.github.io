@@ -104,11 +104,13 @@ export default function App() {
           <Ink href="https://paperwrite.space">
             Paper
           </Ink>
-          . I also make{' '}
-          <Ink href="https://poets.org/2023-lieu-watching-news">
-            poems
+          . I like{' '}
+          <Ink href="https://grand-advent-hotel.vercel.app">drawing</Ink> things. I also make{' '}
+          <Ink href="https://poets.org/2023-lieu-watching-news">poems</Ink> (going{' '}
+          <Ink href="https://www.imls.gov/news/five-students-selected-countrys-most-prestigious-youth-poetry-honor">
+            many years
           </Ink>
-          .
+          ).
         </p>
       </main>
       <footer className="contact" aria-label="Contact">
