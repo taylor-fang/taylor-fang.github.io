@@ -23,7 +23,7 @@ html {
 
 body {
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 15.75px;
   line-height: 1.55;
   color: var(--text);
   -webkit-font-smoothing: antialiased;
@@ -65,7 +65,7 @@ img { display: block; max-width: 100%; height: auto; }
 .nav-col-right { text-align: right; align-items: flex-end; }
 
 .nav-col a, .nav-col span {
-  font-size: 15px;
+  font-size: 15.75px;
   color: var(--text-muted);
   transition: color 0.15s ease;
 }
@@ -86,11 +86,11 @@ img { display: block; max-width: 100%; height: auto; }
   gap: 0.9em;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(21px, 1.75vw, 24.75px);
+  font-size: clamp(22px, 1.84vw, 26px);
   line-height: 1.35;
   letter-spacing: -0.015em;
 }
-.intro p { max-width: 29.5em; }
+.intro p { max-width: 27.6em; }
 .intro p:nth-child(1) { color: var(--text); }
 .intro p:nth-child(2) { color: var(--brown-1); }
 .intro p:nth-child(3) { color: var(--brown-2); }
@@ -149,7 +149,7 @@ img { display: block; max-width: 100%; height: auto; }
      strip above the logo's ink (about 8.5% of its height), less the few px
      of line box under the footer text. */
   padding: 28px var(--pad-x) calc(var(--pad-y) + var(--logo-h) * 0.085 - 4px) var(--text-left);
-  font-size: 15px;
+  font-size: 15.75px;
   color: var(--text-muted);
 }
 .contact a { transition: color 0.15s ease; }
