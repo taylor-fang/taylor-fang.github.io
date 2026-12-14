@@ -106,7 +106,7 @@ export default function App() {
           </Ink>
           . I like drawing and{' '}
           <Ink href="https://grand-advent-hotel.vercel.app">handmade software</Ink>. I also make{' '}
-          <Ink href="https://poets.org/2023-lieu-watching-news">poems</Ink> (over many{' '}
+          <Ink href="https://poets.org/2023-lieu-watching-news">poems</Ink> (going the{' '}
           <Ink href="https://www.imls.gov/news/five-students-selected-countrys-most-prestigious-youth-poetry-honor">
             years
           </Ink>
