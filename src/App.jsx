@@ -57,9 +57,10 @@ function Signature() {
 function Header() {
   return (
     <header className="site-header">
-      <a href="/" className="logo" aria-label="Taylor Fang, home">
+      {/* Not a link: it's a one-page site, and a stray click would reload and erase the ink. */}
+      <div className="logo">
         <Signature />
-      </a>
+      </div>
       <div className="nav-group">
         <div className="nav-col nav-col-right">
           <span>San Francisco, CA</span>

@@ -44,7 +44,7 @@ img { display: block; max-width: 100%; height: auto; }
   border-bottom: 1px solid var(--line);
 }
 
-.logo { display: block; }
+.logo { display: block; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
 .signature { display: block; height: var(--logo-h); width: auto; aspect-ratio: 1024 / 243; overflow: visible; }
 .signature path {
   stroke-dasharray: calc(var(--len) + 1);
@@ -124,7 +124,7 @@ img { display: block; max-width: 100%; height: auto; }
      the mask is rasterized at load, not on first hover. Only the right
      edge animates, so the reveal moves strictly left to right. */
   clip-path: inset(0 calc(100% - 1px) 0 0);
-  transition: clip-path 0.3s cubic-bezier(0.3, 0.7, 0.3, 1);
+  transition: clip-path 0.35s cubic-bezier(0.3, 0.7, 0.3, 1);
   pointer-events: none;
 }
 .flourish:hover::after, .flourish:focus-visible::after { clip-path: inset(0 0 0 0); }
